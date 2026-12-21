@@ -1,5 +1,5 @@
-backup/
-plugged/
-undodir/
-fonts/
-.netrwhist
+# lazy.nvim cache and plugin installs (managed at runtime)
+lazy/
+
+# Keep lazy-lock.json — it pins plugin versions
+# !lazy-lock.json

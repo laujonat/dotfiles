@@ -5,3 +5,17 @@ REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
 
 mkdir -p "$HOME/.config"
 ln -sfn "$REPO/nvim" "$HOME/.config/nvim"
+
+# Bootstrap lazy.nvim if not already installed
+LAZY_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/lazy/lazy.nvim"
+if [ ! -d "$LAZY_PATH" ]; then
+  echo "Bootstrapping lazy.nvim..."
+  git clone --filter=blob:none --branch=stable \
+    https://github.com/folke/lazy.nvim.git "$LAZY_PATH"
+fi
+
+# Sync all plugins headlessly
+echo "Syncing plugins (this may take a minute on first run)..."
+nvim --headless "+Lazy! sync" +qa 2>&1 | tail -5
+
+echo "Neovim setup complete. Run 'nvim' or open Neovide to start."
