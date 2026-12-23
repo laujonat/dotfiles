@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
+
+ln -sfn "$REPO/git/.gitconfig" "$HOME/.gitconfig"
+ln -sfn "$REPO/git/.gitignore_global" "$HOME/.gitignore_global"
+git config --global core.excludesfile "$HOME/.gitignore_global"
+
+# Create local override file for machine-specific identity (name, email, signingkey)
+if [ ! -f "$HOME/.gitconfig.local" ]; then
+  touch "$HOME/.gitconfig.local"
+  echo "Created ~/.gitconfig.local — add your name/email there:"
+  echo "  [user]"
+  echo "      name = Your Name"
+  echo "      email = you@example.com"
+fi

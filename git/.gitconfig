@@ -1,0 +1,83 @@
+[core]
+    editor = nvim
+    autocrlf = input
+    whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
+	excludesfile = /root/.gitignore_global
+
+[color]
+    ui = auto
+    branch = auto
+    diff = auto
+    status = auto
+
+[color "branch"]
+    current = yellow reverse
+    local = yellow
+    remote = green
+
+[color "diff"]
+    meta = yellow bold
+    frag = magenta bold
+    old = red bold
+    new = green bold
+
+[color "status"]
+    added = yellow
+    changed = green
+    untracked = cyan
+
+[diff]
+    tool = vimdiff
+    colorMoved = zebra
+
+[merge]
+    tool = vimdiff
+    conflictstyle = diff3
+
+[rerere]
+    enabled = true
+    autoupdate = true
+
+[pull]
+    rebase = true
+
+[push]
+    default = current
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[rebase]
+    autoSquash = true
+    autoStash = true
+
+[branch]
+    sort = -committerdate
+
+[alias]
+    st  = status -sb
+    co  = checkout
+    br  = branch
+    ci  = commit
+    ca  = commit --amend
+    cp  = cherry-pick
+    df  = diff
+    dc  = diff --cached
+    lg  = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    lga = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --all
+    undo = reset HEAD~1 --mixed
+    unstage = reset HEAD --
+    aliases = config --get-regexp alias
+    branches = branch -a
+    remotes = remote -v
+    tags = tag -l
+    stashes = stash list
+    whoami = config user.email
+
+[help]
+    autocorrect = 1
+
+# Machine-specific overrides (name, email, signingkey) — not committed
+[include]
+    path = ~/.gitconfig.local
