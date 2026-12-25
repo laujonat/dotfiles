@@ -1,88 +1,91 @@
-# Dotfiles for Zsh
+# dotfiles
 
-This repository was created to transfer my dotfiles from Ubuntu to Mac. Since I only use zsh setup scripts for OSX now, that's the only thing I know that works.
+macOS dotfiles for zsh, Neovim (LazyVim), tmux, Ghostty, and git.
 
-## Zsh Setup
+## Setup
 
-The zsh setup includes a package manager, a prompt, and a collection of helpful aliases.
-
-```bash
-./<folder>/zsh/install
-```
-
-After you should have everything symlinked from your directory:
+### Fresh machine
 
 ```bash
-lrwxr-xr-x    1 jon   staff    31B Jul 19 04:07 .zshrc -> /Users/jon/.dotfiles/zsh/.zshrc
-lrwxr-xr-x    1 jon   staff    32B Jul 19 04:07 .zshenv -> /Users/jon/.dotfiles/zsh/.zshenv
-lrwxr-xr-x    1 jon   staff    34B Jul 19 04:07 .zprofile -> /Users/jon/.dotfiles/zsh/.zprofile
-lrwxr-xr-x    1 jon   staff    50B Jul 19 04:07 .zsh_plugins.txt -> /Users/jon/.dotfiles/zsh/antidote/.zsh_plugins.txt
-lrwxr-xr-x    1 jon   staff    52B Jul 19 04:07 .aliases_20240719040729 -> /Users/jon/.dotfiles/aliases/.aliases_20240719040729
+git clone -b recover-nvim git@github.com:laujonat/dotfiles.git ~/dev/dotfiles
+cd ~/dev/dotfiles && ./install
 ```
 
-### Package Manager
-
-The package manager used in this setup is [Antidote](https://getantidote.github.io/). The install script loads Antidote and creates symbolic links for `zsh/antidote/.zsh_plugins.txt` and other zsh configuration files into the home directory. It's a straightforward setup with no frills.
-
-### Prompt
-
-The prompt used in this setup is [Purity](https://github.com/therealklanni/purity). It's a minimalist, fast, and customizable zsh prompt.
-
-### Aliases
-
-This setup also includes a collection of helpful aliases. For example, the `http-headers` alias can be used to fetch HTTP headers from a URL:
+Or use the bootstrap script (handles clone-or-pull automatically):
 
 ```bash
-~  ❯ http-headers https://google.com    
-HTTP/2 301 
-location: https://www.google.com/
-content-type: text/html; charset=UTF-8
-content-security-policy-report-only: object-src 'none';base-uri 'self';script-src 'nonce-66u9QvbcxRfyDMkkd24--g' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
-date: Fri, 19 Jul 2024 09:10:15 GMT
-expires: Sun, 18 Aug 2024 09:10:15 GMT
-cache-control: public, max-age=2592000
-# ..(cont)
+curl -fsSL https://raw.githubusercontent.com/laujonat/dotfiles/recover-nvim/bootstrap | bash
 ```
 
-# ~~Bash Easy Setup~~ Old
+### Existing clone (update)
 
-### ~~How To Use~~
-
-~~Install Bash~~
-
-```sh
-cd ~ && mkdir -p dotfiles
-git clone git@github.com:laujonat/bash.git ~/<dotfiles-directory>
-. /<dotfiles-directory>/install
+```bash
+cd ~/dev/dotfiles && git pull --rebase && ./install
 ```
 
-Homebrew
+### After install
 
-```sh
-sh ~/.dotfiles/scripts/install_brew
+Add your identity to `~/.gitconfig.local` (not committed):
+
+```bash
+cp git/.gitconfig.local.example ~/.gitconfig.local
+$EDITOR ~/.gitconfig.local
 ```
 
-FZF Fuzzy Search - junegunn/fzf.vim
+Then restart your shell:
 
-```
-sh ~/.dotfiles/scripts/fzf_bash_setup
-```
-
-Source from script to regenerate ~/.sources file (Currently only works if you ran the install script from user home)
-
-```sh
-srcbash // alias for ./<install_directory>/install
+```bash
+exec $SHELL -l
 ```
 
-Environment configurations are aggregated into a generated file like bash_1570869366 when `./install` is run or sourced.
-Creates a symlinked `~/.sources` file in user home directory for quick access to see sourced declarations.
+---
 
-### Features
+## What gets symlinked
 
-- Works with Linux and MacOs
-- History of sourced script copied into a history folder inside repo direcotry
+| Tool | Config | Target |
+|------|--------|--------|
+| zsh | `zsh/.zshrc`, `.zshenv`, `.zprofile` | `~/` |
+| git | `git/.gitconfig`, `.gitignore_global` | `~/` |
+| tmux | `tmux/.tmux.conf`, `.tmux.conf.local` | `~/` |
+| Neovim | `nvim/` | `~/.config/nvim/` |
 
-### References
+The `install` script skips any tool not found on the system.
 
-- Kerollos Magdy: <https://github.com/kerolloz/go-installer/blob/master/go.sh>
-- Nathan Landau: <https://natelandau.com/my-mac-osx-bash_profile/>~~
+---
+
+## Structure
+
+```
+install                  ← top-level bootstrap (run this)
+bootstrap                ← clone-or-pull + install (for curl one-liner)
+scripts/
+  install-zsh
+  install-git
+  install-tmux
+  install-nvim           ← also bootstraps lazy.nvim on first run
+zsh/                     ← zsh config + Antidote plugins
+git/                     ← gitconfig, gitignore_global, local.example
+tmux/                    ← tmux.conf + local overrides + cheatsheet
+nvim/                    ← LazyVim (Lua): LSP for JS/TS/Python, Catppuccin Mocha
+aliases/                 ← shell aliases (network, process utils)
+archive/                 ← retired configs (bash, kitty, nvim-vimscript)
+```
+
+---
+
+## Neovim
+
+Built on [LazyVim](https://lazyvim.org). On first run `scripts/install-nvim` bootstraps `lazy.nvim` and syncs all plugins headlessly.
+
+**LSPs:** `ts_ls` (TypeScript/JS), `pyright` (Python), `eslint`  
+**Theme:** Catppuccin Mocha  
+**GUI:** Neovide (configured in `nvim/lua/plugins/neovide.lua`)
+
+---
+
+## Shell (zsh)
+
+Plugin manager: [Antidote](https://getantidote.github.io/)  
+Prompt: [Purity](https://github.com/therealklanni/purity)  
+Machine-specific config goes in `~/.zsh_personal` (not committed).  
+Secrets go in `~/.zsh_private` (not committed).

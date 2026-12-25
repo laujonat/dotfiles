@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_URL="git@github.com:laujonat/dotfiles.git"
+REPO_BRANCH="recover-nvim"
+REPO_DIR="${DOTFILES:-$HOME/dev/dotfiles}"
+
+if [ -d "$REPO_DIR/.git" ]; then
+  echo "==> dotfiles already cloned, pulling latest..."
+  git -C "$REPO_DIR" pull --rebase
+else
+  echo "==> cloning dotfiles..."
+  git clone -b "$REPO_BRANCH" "$REPO_URL" "$REPO_DIR"
+fi
+
+echo ""
+exec bash "$REPO_DIR/install"
