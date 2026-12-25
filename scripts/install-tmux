@@ -2,7 +2,8 @@
 set -euo pipefail
 
 REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
+source "$(dirname "$0")/lib/common.bash"
 
-ln -sfn "$REPO/tmux/.tmux.conf" "$HOME/.tmux.conf"
-ln -sfn "$REPO/tmux/.tmux.conf.local" "$HOME/.tmux.conf.local"
-ln -sfn "$REPO/tmux/cheatsheet.txt" "$HOME/.tmux.cheatsheet.txt"
+safe_link "$REPO/tmux/.tmux.conf"       "$HOME/.tmux.conf"
+safe_link "$REPO/tmux/.tmux.conf.local" "$HOME/.tmux.conf.local"
+safe_link "$REPO/tmux/cheatsheet.txt"   "$HOME/.tmux.cheatsheet.txt"

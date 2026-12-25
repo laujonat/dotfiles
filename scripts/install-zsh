@@ -2,14 +2,15 @@
 set -euo pipefail
 
 REPO="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"
+source "$(dirname "$0")/lib/common.bash"
 
-ln -sfn "$REPO/zsh/.zshrc" "$HOME/.zshrc"
-ln -sfn "$REPO/zsh/.zprofile" "$HOME/.zprofile"
-ln -sfn "$REPO/zsh/.zshenv" "$HOME/.zshenv"
+safe_link "$REPO/zsh/.zshrc"   "$HOME/.zshrc"
+safe_link "$REPO/zsh/.zprofile" "$HOME/.zprofile"
+safe_link "$REPO/zsh/.zshenv"  "$HOME/.zshenv"
 
 touch "$HOME/.zsh_private"
 touch "$HOME/.zsh_personal"
 
 if [[ -f "$REPO/aliases/aliases.zsh" ]]; then
-  ln -sfn "$REPO/aliases/aliases.zsh" "$HOME/.aliases"
+  safe_link "$REPO/aliases/aliases.zsh" "$HOME/.aliases"
 fi
