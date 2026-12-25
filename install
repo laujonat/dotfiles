@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")" && pwd)"
+
+run() {
+  local name="$1" script="$2" check="${3:-}"
+  if [[ -n "$check" ]] && ! command -v "$check" &>/dev/null; then
+    echo "  skip  $name ($check not found)"
+    return
+  fi
+  echo "  ...   $name"
+  bash "$script" && echo "  done  $name" || echo "  FAIL  $name"
+}
+
+echo "==> dotfiles install"
+run "git"    "$REPO/scripts/install-git"
+run "zsh"    "$REPO/scripts/install-zsh"   "zsh"
+run "tmux"   "$REPO/scripts/install-tmux"  "tmux"
+run "kitty"  "$REPO/scripts/install-kitty" "kitty"
+run "nvim"   "$REPO/scripts/install-nvim"  "nvim"
+echo ""
+echo "==> done"
+echo ""
+echo "Next steps:"
+echo "  1. Add your identity to ~/.gitconfig.local (see git/.gitconfig.local.example)"
+echo "  2. Restart your shell: exec \$SHELL -l"
